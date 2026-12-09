@@ -8,6 +8,10 @@ import jason.asSemantics.TransitionSystem;
 import jason.asSemantics.Unifier;
 import jason.asSyntax.*;
 
+/**
+ * <code>pl.plan_context(Plan, Context)</code> is true if <code>Plan</code> is applicable in <code>Context</code>, defined as a logical formula.
+ * If <code>Plan</code> is a variable (i.e. not ground), the action backtracks to all plans available in the agent's plan library.
+ */
 public class plan_context extends DefaultInternalAction {
 
     @Override

@@ -2,7 +2,6 @@ package pl;
 
 import java.util.Iterator;
 import java.util.List;
-import java.util.logging.Logger;
 
 import jason.asSemantics.DefaultInternalAction;
 import jason.asSemantics.TransitionSystem;
@@ -12,8 +11,9 @@ import jason.asSyntax.Trigger.TEOperator;
 import jason.asSyntax.Trigger.TEType;
 
 /**
- * Re-implementation of {@link jason.stdlib.relevant_plan},
- * restricted to achievement goals.
+ * Re-implementation of {@link jason.stdlib.relevant_plan}, restricted to achievement goals.
+ * <code>pl.relevant_plan(Goal, Plan)</code> is true if <code>Plan</code> has triggering event <code>+!Goal</code>.
+ * For example, if the agent's plan library contains a single plan, of the form <code>+!move <- a .</code>, then <code>pl.relevant_plan(move, P)</code> will unify <code>P</code> with this plan. If several plans are relevant, they can all be retrieved via backtracking.
  */
 public class relevant_plan extends DefaultInternalAction {
 
