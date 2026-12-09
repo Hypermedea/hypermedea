@@ -58,7 +58,12 @@ public class JsonHandler extends BaseRepresentationHandler {
             // see https://github.com/Hypermedea/hypermedea/issues/43
             try {
                 representation.reset();
-                byte[] buf = new BufferedInputStream(representation).readAllBytes();
+
+                BufferedInputStream in = new BufferedInputStream(representation);
+
+                byte[] buf = in.readAllBytes();
+                in.close();
+
                 double nb = Double.parseDouble(new String(buf, StandardCharsets.UTF_8));
 
                 value = Json.createValue(nb);
@@ -84,7 +89,7 @@ public class JsonHandler extends BaseRepresentationHandler {
         } else if (type.equals(JsonValue.ValueType.STRING)) {
             return ASSyntax.createString(((JsonString) value).getString());
         } else if (type.equals(JsonValue.ValueType.ARRAY)) {
-            Collection<Term> members = new HashSet<>();
+            Collection<Term> members = new ArrayList<>();
 
             for (JsonValue m : ((JsonArray) value)) members.add(readJsonValue(m));
 

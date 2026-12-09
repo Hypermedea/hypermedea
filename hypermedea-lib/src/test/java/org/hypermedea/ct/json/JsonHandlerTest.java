@@ -117,17 +117,14 @@ public class JsonHandlerTest {
         assertEquals("json(0)", t.stream().findAny().get().toString());
     }
 
-    private boolean hasValue(Term t, String key) {
-        if (t.isStructure() && ( (Structure) t).getFunctor().equals("kv")) {
-            Structure st = (Structure) t;
+    @Test
+    public void testDeserializeArray() {
+        ByteArrayInputStream in = new ByteArrayInputStream("[1, 1, 2.5, 0, 0]".getBytes(StandardCharsets.UTF_8));
 
-            if (st.getArity() == 2) {
-                Term k = st.getTerm(0);
-                return k.isAtom() && k.toString().equals(key);
-            }
-        }
+        Collection<Literal> t = h.deserialize(in, "http://example.org/", "application/json");
 
-        return false;
+        Literal l = t.stream().findAny().get();
+        assertEquals("json([1,1,2.5,0,0])", l.toString());
     }
     
     private static Literal getTestJsonTerm() {
