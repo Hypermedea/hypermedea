@@ -12,7 +12,7 @@ public class ProtocolBindings {
 
   public static final String DEFAULT_SCHEME = "file";
 
-  private static final ServiceLoader<ProtocolBinding> loader = ServiceLoader.load(ProtocolBinding.class);
+  private static final ServiceLoader<ProtocolBinding> loader = ServiceLoader.load(ProtocolBinding.class, ProtocolBindings.class.getClassLoader());
 
   public static Operation bind(String targetURI, Map<String, Object> formFields) throws BindingNotFoundException {
     targetURI = resolve(targetURI);

@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class RepresentationHandlers {
 
-    private static final ServiceLoader<RepresentationHandler> loader = ServiceLoader.load(RepresentationHandler.class);
+    private static final ServiceLoader<RepresentationHandler> loader = ServiceLoader.load(RepresentationHandler.class, RepresentationHandlers.class.getClassLoader());
 
     public static void serialize(Collection<Literal> terms, OutputStream out, String resourceURI) throws UnsupportedRepresentationException, IOException {
         if (terms.isEmpty()) {
