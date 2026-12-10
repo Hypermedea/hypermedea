@@ -11,9 +11,13 @@ import jason.asSyntax.Trigger.TEOperator;
 import jason.asSyntax.Trigger.TEType;
 
 /**
+ * <p>
  * Re-implementation of {@link jason.stdlib.relevant_plan}, restricted to achievement goals.
+ * </p>
+ * <p>
  * <code>pl.relevant_plan(Goal, Plan)</code> is true if <code>Plan</code> has triggering event <code>+!Goal</code>.
- * For example, if the agent's plan library contains a single plan, of the form <code>+!move <- a .</code>, then <code>pl.relevant_plan(move, P)</code> will unify <code>P</code> with this plan. If several plans are relevant, they can all be retrieved via backtracking.
+ * For example, if the agent's plan library contains a single plan, of the form <code>+!move &lt;- a .</code>, then <code>pl.relevant_plan(move, P)</code> will unify <code>P</code> with this plan. If several plans are relevant, they can all be retrieved via backtracking.
+ * </p>
  */
 public class relevant_plan extends DefaultInternalAction {
 

@@ -17,6 +17,7 @@ import java.net.URI;
  * <p>
  *   The <code>resolve_uri</code> internal action can be used when inspecting the source URI of some percept, which is always given as an absolute URI.
  * For instance:
+ * </p>
  * <pre><code>+!read_all &lt;-
   get("file1.txt") ;
   get("file2.txt") ;
@@ -24,7 +25,6 @@ import java.net.URI;
   // without annotation, Text unifies with the content of file2 
   ?text(Text)[source_uri(URI)] ;
   .print("file1 content: ", Text) .</code></pre>
- * </p>
  */
 public class resolve_uri extends DefaultInternalAction {
 
